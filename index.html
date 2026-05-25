@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRND Coffee – Third Wave Coffee, Karachi</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1a3a2a;
+    --lime: #8db87a;
+    --sand: #f0ead6;
+    --warm: #e8dfc8;
+    --accent: #d4a853;
+    --dark: #0f1f16;
+    --text: #2a3d30;
+    --gray: #6b7c72;
+    --white: #ffffff;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--sand); color: var(--text); font-family: 'Syne', sans-serif; overflow-x: hidden; }
+
+  /* NAV */
+  nav { position: sticky; top: 0; z-index: 100; background: var(--dark); }
+  .nav-inner { max-width: 1400px; margin: 0 auto; padding: 0 3rem; height: 65px; display: flex; justify-content: space-between; align-items: center; }
+  .logo { font-family: 'Space Mono', monospace; font-size: 1.5rem; color: var(--lime); letter-spacing: -1px; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 0; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.82rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; padding: 0 1.2rem; height: 65px; display: flex; align-items: center; transition: color 0.3s; border-right: 1px solid rgba(255,255,255,0.05); }
+  .nav-links a:hover { color: var(--lime); }
+  .nav-links li:last-child a { background: var(--lime); color: var(--dark); border: none; font-weight: 700; }
+  .nav-links li:last-child a:hover { background: var(--accent); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 22px; height: 2px; background: var(--lime); }
+
+  /* HERO */
+  .hero { min-height: 100vh; background: var(--dark); display: grid; grid-template-rows: 1fr auto; }
+  .hero-main { display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 5rem 3rem; max-width: 1400px; margin: 0 auto; width: 100%; gap: 4rem; }
+  .hero-left { }
+  .hero-label { font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--lime); letter-spacing: 4px; text-transform: uppercase; margin-bottom: 2rem; display: flex; align-items: center; gap: 1rem; }
+  .hero-label::before { content: ''; width: 40px; height: 1px; background: var(--lime); }
+  .hero-title { font-size: clamp(3rem, 6vw, 5.5rem); font-weight: 800; line-height: 0.95; color: var(--white); margin-bottom: 2rem; }
+  .hero-title .green { color: var(--lime); }
+  .hero-title .mono { font-family: 'Space Mono', monospace; font-size: 0.7em; color: var(--accent); }
+  .hero-desc { color: rgba(255,255,255,0.55); font-size: 1rem; line-height: 1.8; max-width: 380px; margin-bottom: 2.5rem; font-weight: 400; }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .btn-lime { background: var(--lime); color: var(--dark); padding: 0.9rem 2rem; font-weight: 700; font-size: 0.9rem; letter-spacing: 1px; text-decoration: none; transition: all 0.3s; }
+  .btn-lime:hover { background: var(--accent); transform: translateY(-2px); }
+  .btn-text { color: rgba(255,255,255,0.6); font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; text-decoration: none; font-weight: 600; transition: color 0.3s; }
+  .btn-text:hover { color: var(--lime); }
+  .hero-right { position: relative; display: flex; justify-content: center; }
+  .brew-box { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); padding: 3rem; position: relative; overflow: hidden; }
+  .brew-box::before { content: 'GRND'; position: absolute; bottom: -1rem; right: -1rem; font-family: 'Space Mono', monospace; font-size: 8rem; color: rgba(141,184,122,0.05); font-weight: 700; }
+  .brew-main { font-size: 8rem; text-align: center; margin-bottom: 2rem; }
+  .brew-specs { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(255,255,255,0.06); }
+  .spec { background: var(--dark); padding: 1.2rem; }
+  .spec .val { font-family: 'Space Mono', monospace; font-size: 1.3rem; color: var(--lime); margin-bottom: 0.3rem; }
+  .spec .lbl { font-size: 0.7rem; color: rgba(255,255,255,0.35); letter-spacing: 2px; text-transform: uppercase; }
+  .hero-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding: 2rem 3rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; max-width: 1400px; margin: 0 auto; width: 100%; }
+  .bottom-stat { }
+  .bottom-stat .num { font-family: 'Space Mono', monospace; font-size: 1.8rem; color: var(--lime); margin-bottom: 0.3rem; }
+  .bottom-stat .lbl { font-size: 0.75rem; color: rgba(255,255,255,0.4); letter-spacing: 2px; text-transform: uppercase; }
+
+  /* MENU */
+  .menu { padding: 6rem 3rem; max-width: 1400px; margin: 0 auto; }
+  .menu-header { display: grid; grid-template-columns: 1fr auto; align-items: end; margin-bottom: 3rem; gap: 2rem; }
+  .menu-header h2 { font-size: 2.5rem; font-weight: 800; color: var(--text); }
+  .menu-header h2 span { font-family: 'Space Mono', monospace; font-size: 0.5em; color: var(--gray); display: block; font-weight: 400; margin-bottom: 0.3rem; letter-spacing: 3px; text-transform: uppercase; }
+  .filter-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .tab { padding: 0.5rem 1.2rem; border: 1.5px solid var(--warm); background: transparent; cursor: pointer; font-family: 'Syne', sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; transition: all 0.2s; }
+  .tab:hover, .tab.active { background: var(--green); border-color: var(--green); color: white; }
+  .menu-list { display: grid; gap: 0; }
+  .menu-row { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 2rem; padding: 1.5rem 0; border-bottom: 1px solid var(--warm); transition: all 0.2s; cursor: pointer; }
+  .menu-row:hover { padding-left: 1rem; }
+  .menu-row:hover .row-name { color: var(--green); }
+  .row-num { font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--gray); width: 30px; }
+  .row-name { font-size: 1.05rem; font-weight: 700; color: var(--text); }
+  .row-desc { font-size: 0.82rem; color: var(--gray); margin-top: 0.2rem; font-weight: 400; }
+  .row-tag { background: var(--warm); padding: 0.25rem 0.7rem; font-size: 0.7rem; letter-spacing: 1px; font-weight: 600; color: var(--gray); }
+  .row-tag.hot { background: rgba(212,168,83,0.2); color: var(--accent); }
+  .row-tag.cold { background: rgba(141,184,122,0.2); color: var(--green); }
+  .row-price { font-family: 'Space Mono', monospace; font-size: 1rem; font-weight: 700; color: var(--text); white-space: nowrap; }
+
+  /* PROCESS */
+  .process { background: var(--green); padding: 5rem 3rem; }
+  .process-inner { max-width: 1400px; margin: 0 auto; }
+  .process h2 { font-size: 2.5rem; font-weight: 800; color: white; margin-bottom: 3rem; }
+  .process h2 span { font-family: 'Space Mono', monospace; color: var(--lime); }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+  .step { border-top: 2px solid rgba(141,184,122,0.3); padding-top: 2rem; }
+  .step-num { font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--lime); letter-spacing: 3px; margin-bottom: 1rem; }
+  .step h3 { font-size: 1.1rem; color: white; margin-bottom: 0.8rem; font-weight: 700; }
+  .step p { font-size: 0.88rem; color: rgba(255,255,255,0.55); line-height: 1.7; font-weight: 400; }
+  .step .icon { font-size: 2rem; margin-bottom: 1rem; }
+
+  /* ORIGINS */
+  .origins { padding: 5rem 3rem; background: var(--sand); }
+  .origins-inner { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .origins-left h2 { font-size: 2.5rem; font-weight: 800; margin-bottom: 1.5rem; line-height: 1.1; }
+  .origins-left p { color: var(--gray); line-height: 1.9; margin-bottom: 1.5rem; font-weight: 400; }
+  .origins-right { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .origin-card { background: var(--warm); padding: 2rem; position: relative; }
+  .origin-card:first-child { grid-column: 1/3; background: var(--green); color: white; }
+  .origin-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .origin-card p { font-size: 0.82rem; opacity: 0.7; line-height: 1.6; font-weight: 400; }
+  .origin-flag { position: absolute; top: 1rem; right: 1rem; font-size: 1.5rem; }
+
+  /* VISIT */
+  .visit { background: var(--dark); padding: 5rem 3rem; }
+  .visit-inner { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .visit h2 { font-size: 2.5rem; font-weight: 800; color: white; margin-bottom: 2rem; }
+  .info-list { display: flex; flex-direction: column; gap: 1.5rem; }
+  .info-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+  .info-icon { font-size: 1.2rem; margin-top: 2px; color: var(--lime); flex-shrink: 0; }
+  .info-text h4 { font-size: 0.85rem; color: rgba(255,255,255,0.5); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.3rem; }
+  .info-text p { color: white; font-size: 0.95rem; line-height: 1.6; }
+  .visit-right { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); padding: 3rem; }
+  .visit-right h3 { color: white; font-size: 1.2rem; margin-bottom: 1.5rem; }
+  .form-row { margin-bottom: 1rem; }
+  .form-row input, .form-row select, .form-row textarea { width: 100%; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); color: white; padding: 0.9rem 1rem; font-family: 'Syne', sans-serif; font-size: 0.9rem; outline: none; transition: border-color 0.3s; }
+  .form-row input:focus, .form-row textarea:focus { border-color: var(--lime); }
+  .form-row select option { background: var(--dark); }
+  .form-row textarea { min-height: 100px; resize: vertical; }
+  .submit-btn { background: var(--lime); color: var(--dark); border: none; padding: 1rem 2rem; font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 700; letter-spacing: 1px; cursor: pointer; width: 100%; transition: background 0.3s; }
+  .submit-btn:hover { background: var(--accent); }
+
+  /* FOOTER */
+  footer { background: var(--dark); border-top: 1px solid rgba(255,255,255,0.06); padding: 2rem 3rem; }
+  .footer-inner { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; }
+  .footer-logo { font-family: 'Space Mono', monospace; font-size: 1.2rem; color: var(--lime); }
+  footer p { color: rgba(255,255,255,0.3); font-size: 0.82rem; font-family: 'Space Mono', monospace; }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { color: rgba(255,255,255,0.4); text-decoration: none; font-size: 0.8rem; letter-spacing: 1px; transition: color 0.3s; }
+  .footer-links a:hover { color: var(--lime); }
+
+  @media(max-width:768px) {
+    .nav-inner { padding: 0 1.5rem; }
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 65px; left: 0; right: 0; background: var(--dark); }
+    .nav-links.open { display: flex; }
+    .nav-links a { height: 50px; border-right: none; border-top: 1px solid rgba(255,255,255,0.05); padding: 0 1.5rem; }
+    .hamburger { display: flex; }
+    .hero-main { grid-template-columns: 1fr; padding: 3rem 1.5rem; gap: 2rem; }
+    .hero-bottom { grid-template-columns: 1fr 1fr; padding: 1.5rem; }
+    .menu { padding: 3rem 1.5rem; }
+    .menu-header { grid-template-columns: 1fr; }
+    .menu-row { grid-template-columns: auto 1fr auto; }
+    .row-tag { display: none; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .origins-inner, .visit-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .origins { padding: 3rem 1.5rem; }
+    .origins-right { grid-template-columns: 1fr; }
+    .origin-card:first-child { grid-column: auto; }
+    .visit { padding: 3rem 1.5rem; }
+    .process { padding: 3rem 1.5rem; }
+    footer { padding: 1.5rem; }
+    .footer-inner { justify-content: center; text-align: center; }
+    .footer-links { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">GRND<span>.</span></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#origins">Origins</a></li>
+      <li><a href="#visit">Visit</a></li>
+      <li><a href="#visit">Order ↗</a></li>
+    </ul>
+    <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-main">
+    <div class="hero-left">
+      <div class="hero-label">Third Wave Coffee · Karachi, PK</div>
+      <h1 class="hero-title">
+        Coffee<br>
+        <span class="green">Taken</span><br>
+        <span class="mono">// Seriously.</span>
+      </h1>
+      <p class="hero-desc">Single-origin beans, precision brewing, no shortcuts. We obsess over every variable so you get the perfect cup — every single time.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn-lime">View Menu</a>
+        <a href="#process" class="btn-text">Our process →</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="brew-box">
+        <div class="brew-main">☕</div>
+        <div class="brew-specs">
+          <div class="spec"><div class="val">93°C</div><div class="lbl">Brew Temp</div></div>
+          <div class="spec"><div class="val">4 min</div><div class="lbl">Steep Time</div></div>
+          <div class="spec"><div class="val">1:15</div><div class="lbl">Ratio</div></div>
+          <div class="spec"><div class="val">V60</div><div class="lbl">Method</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-bottom">
+    <div class="bottom-stat"><div class="num">12+</div><div class="lbl">Origins</div></div>
+    <div class="bottom-stat"><div class="num">800kg</div><div class="lbl">Roasted/Mo</div></div>
+    <div class="bottom-stat"><div class="num">7am</div><div class="lbl">Opens Daily</div></div>
+    <div class="bottom-stat"><div class="num">4.8★</div><div class="lbl">Rating</div></div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="menu-header">
+    <h2><span>// MENU_2024</span>Our Drinks</h2>
+    <div class="filter-tabs">
+      <button class="tab active">All</button>
+      <button class="tab">Hot</button>
+      <button class="tab">Cold</button>
+      <button class="tab">Alt Milk</button>
+    </div>
+  </div>
+  <div class="menu-list">
+    <div class="menu-row"><div class="row-num">01</div><div><div class="row-name">Signature Espresso</div><div class="row-desc">Ethiopian Yirgacheffe, single shot, 25ml extraction</div></div><div class="row-tag hot">HOT</div><div class="row-price">Rs. 320</div></div>
+    <div class="menu-row"><div class="row-num">02</div><div><div class="row-name">GRND Flat White</div><div class="row-desc">Ristretto shots, microfoam, served in 5oz glass</div></div><div class="row-tag hot">HOT</div><div class="row-price">Rs. 450</div></div>
+    <div class="menu-row"><div class="row-num">03</div><div><div class="row-name">Pour Over V60</div><div class="row-desc">Guest bean rotates weekly — ask barista for today's</div></div><div class="row-tag hot">HOT</div><div class="row-price">Rs. 550</div></div>
+    <div class="menu-row"><div class="row-num">04</div><div><div class="row-name">Japanese Iced Coffee</div><div class="row-desc">Flash-brewed over ice, Colombian blend, clean finish</div></div><div class="row-tag cold">COLD</div><div class="row-price">Rs. 520</div></div>
+    <div class="menu-row"><div class="row-num">05</div><div><div class="row-name">Cold Brew Nitro</div><div class="row-desc">24h cold brew, nitrogen-infused, velvety cascading pour</div></div><div class="row-tag cold">COLD</div><div class="row-price">Rs. 580</div></div>
+    <div class="menu-row"><div class="row-num">06</div><div><div class="row-name">Oat Cortado</div><div class="row-desc">Ristretto, steamed oat milk 1:1 ratio, perfectly balanced</div></div><div class="row-tag cold">ALT</div><div class="row-price">Rs. 480</div></div>
+    <div class="menu-row"><div class="row-num">07</div><div><div class="row-name">Dalgona Matcha</div><div class="row-desc">Ceremonial grade matcha, whipped dalgona cream, cold milk</div></div><div class="row-tag cold">COLD</div><div class="row-price">Rs. 620</div></div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="process-inner">
+    <h2>The <span>Process</span></h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">STEP_01</div>
+        <div class="icon">🌱</div>
+        <h3>Source</h3>
+        <p>We visit farms directly. Build relationships. Know the altitude, soil, and people behind every bean we buy.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">STEP_02</div>
+        <div class="icon">🔥</div>
+        <h3>Roast</h3>
+        <p>Small-batch roasting in Karachi. Each origin gets a custom profile. Rested 5–7 days before it reaches you.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">STEP_03</div>
+        <div class="icon">⚗️</div>
+        <h3>Brew</h3>
+        <p>Calibrated grind, temperature, ratio. Every variable dialled in. Our baristas are certified Q-Graders.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">STEP_04</div>
+        <div class="icon">☕</div>
+        <h3>Serve</h3>
+        <p>Your cup within 4 minutes of ordering. Never rushed. Never compromised. Always exceptional.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="origins" id="origins">
+  <div class="origins-inner">
+    <div class="origins-left">
+      <h2>Where Our<br>Beans Come From</h2>
+      <p>We source from 12+ countries across three continents. Each origin is a different story, a different flavour, a different morning experience waiting for you.</p>
+      <a href="#menu" class="btn-lime" style="display:inline-block;text-decoration:none;color:var(--dark);padding:0.9rem 2rem;font-weight:700">Explore Origins →</a>
+    </div>
+    <div class="origins-right">
+      <div class="origin-card"><div class="origin-flag">🇪🇹</div><h3>Ethiopia – Yirgacheffe</h3><p>Jasmine, bergamot, blueberry. Birthplace of coffee. Our No.1 selling origin.</p></div>
+      <div class="origin-card"><div class="origin-flag">🇨🇴</div><h3>Colombia – Huila</h3><p>Caramel, red apple, mild citrus. Perfect for espresso blends.</p></div>
+      <div class="origin-card"><div class="origin-flag">🇮🇩</div><h3>Sumatra – Mandheling</h3><p>Dark chocolate, earthy, full body. Perfect for cold brew.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="visit-inner">
+    <div>
+      <h2>Visit or Order</h2>
+      <div class="info-list">
+        <div class="info-item"><div class="info-icon">📍</div><div class="info-text"><h4>Location</h4><p>Block 5, Clifton, Karachi – Ground floor, the green building</p></div></div>
+        <div class="info-item"><div class="info-icon">🕐</div><div class="info-text"><h4>Hours</h4><p>Mon–Fri: 7am – 9pm · Sat–Sun: 8am – 10pm</p></div></div>
+        <div class="info-item"><div class="info-icon">📞</div><div class="info-text"><h4>Call Us</h4><p>+92 21 111 GRND01</p></div></div>
+        <div class="info-item"><div class="info-icon">📦</div><div class="info-text"><h4>Beans to Go</h4><p>Order whole-bean bags online — shipped in 24hrs</p></div></div>
+      </div>
+    </div>
+    <div class="visit-right">
+      <h3>Preorder Your Morning ☕</h3>
+      <div class="form-row"><input type="text" placeholder="Your Name"></div>
+      <div class="form-row"><input type="tel" placeholder="Phone Number"></div>
+      <div class="form-row">
+        <select>
+          <option>Select your drink</option>
+          <option>Signature Espresso – Rs. 320</option>
+          <option>GRND Flat White – Rs. 450</option>
+          <option>Pour Over V60 – Rs. 550</option>
+          <option>Cold Brew Nitro – Rs. 580</option>
+        </select>
+      </div>
+      <div class="form-row"><input type="time" placeholder="Pickup Time"></div>
+      <div class="form-row"><textarea placeholder="Any special notes..."></textarea></div>
+      <button class="submit-btn">Confirm Preorder</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">GRND.</div>
+    <p>© 2024 GRND Coffee · Third Wave Coffee · Karachi, Pakistan</p>
+    <div class="footer-links">
+      <a href="#">Instagram</a>
+      <a href="#">Beans Shop</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
